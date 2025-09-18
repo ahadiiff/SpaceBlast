@@ -66,7 +66,6 @@ export class GameEngine {
     this.updateEnemies();
     this.spawnEnemies();
     this.checkCollisions();
-    this.updateUI();
   }
 
   private updatePlayer() {
@@ -174,19 +173,6 @@ export class GameEngine {
            obj1.y + obj1.height > obj2.y;
   }
 
-  private updateUI() {
-    // Update score display
-    const scoreElement = document.getElementById('score-display');
-    if (scoreElement) {
-      scoreElement.textContent = `Score: ${this.score}`;
-    }
-    
-    // Update final score on game over
-    const finalScoreElement = document.getElementById('final-score');
-    if (finalScoreElement) {
-      finalScoreElement.textContent = this.score.toString();
-    }
-  }
 
   render() {
     // Clear canvas

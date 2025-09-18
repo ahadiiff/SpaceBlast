@@ -8,7 +8,7 @@ interface GameUIProps {
 }
 
 export default function GameUI({ onRestart }: GameUIProps) {
-  const { phase } = useGame();
+  const { phase, currentScore, finalScore, highScore } = useGame();
   const { toggleMute, isMuted } = useAudio();
 
   return (
@@ -26,7 +26,7 @@ export default function GameUI({ onRestart }: GameUIProps) {
           zIndex: 10,
           fontFamily: 'monospace'
         }}>
-          <div id="score-display">Score: 0</div>
+          <div>Score: {currentScore}</div>
         </div>
       )}
 
@@ -104,7 +104,12 @@ export default function GameUI({ onRestart }: GameUIProps) {
                 marginBottom: '30px',
                 fontFamily: 'monospace'
               }}>
-                Final Score: <span id="final-score">0</span>
+                <div style={{ marginBottom: '10px' }}>
+                  Final Score: {finalScore}
+                </div>
+                <div style={{ color: '#ffdd44' }}>
+                  High Score: {highScore}
+                </div>
               </div>
 
               <Button

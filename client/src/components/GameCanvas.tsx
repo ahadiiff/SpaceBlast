@@ -8,7 +8,7 @@ export default function GameCanvas() {
   const gameEngineRef = useRef<GameEngine | null>(null);
   const animationFrameRef = useRef<number>();
   
-  const { phase, end } = useGame();
+  const { phase, end, updateScore, loadHighScore } = useGame();
   const { playHit, playSuccess } = useAudio();
 
   // Handle keyboard input
@@ -55,6 +55,11 @@ export default function GameCanvas() {
     }
   }, []);
 
+  // Load high score on mount
+  useEffect(() => {
+    loadHighScore();
+  }, [loadHighScore]);
+
   // Initialize game engine
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -75,10 +80,12 @@ export default function GameCanvas() {
       },
       onGameOver: () => {
         console.log("Game Over!");
-        end();
+        const finalScore = gameEngineRef.current?.getScore() || 0;
+        end(finalScore);
       },
       onScoreIncrease: (score) => {
         playSuccess();
+        updateScore(score);
         console.log("Score increased:", score);
       }
     });
