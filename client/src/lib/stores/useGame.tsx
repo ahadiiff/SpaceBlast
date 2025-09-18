@@ -47,7 +47,11 @@ export const useGame = create<GameState>()(
           
           // Save high score to localStorage
           if (newHighScore > currentHighScore) {
-            localStorage.setItem("spaceShooterHighScore", newHighScore.toString());
+            try {
+              localStorage.setItem("spaceShooterHighScore", newHighScore.toString());
+            } catch (error) {
+              console.warn("Could not save high score to localStorage:", error);
+            }
           }
           
           return { 
@@ -65,9 +69,14 @@ export const useGame = create<GameState>()(
     },
     
     loadHighScore: () => {
-      const savedHighScore = localStorage.getItem("spaceShooterHighScore");
-      const highScore = savedHighScore ? parseInt(savedHighScore, 10) : 0;
-      set(() => ({ highScore }));
+      try {
+        const savedHighScore = localStorage.getItem("spaceShooterHighScore");
+        const highScore = savedHighScore ? parseInt(savedHighScore, 10) : 0;
+        set(() => ({ highScore }));
+      } catch (error) {
+        console.warn("Could not load high score from localStorage:", error);
+        set(() => ({ highScore: 0 }));
+      }
     }
   }))
 );
